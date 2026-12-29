@@ -21,21 +21,24 @@ mpv https://www.bilibili.com/video/BV1Sm4y1N78J
 ## Configuration
 
 You can configure the plugin by setting the `script-opts` option in mpv.
+Prefix each key in `script-opts` with `bdanmaku-`.
+Support for unprefixed keys is deprecated and will be removed.
+
 Set the biliass executable by setting the `biliass_executable` option like this:
 
 ```shell
-mpv --script-opts=biliass_executable=/path/to/biliass https://www.bilibili.com/video/BV1Sm4y1N78J
+mpv --script-opts=bdanmaku-biliass_executable=/path/to/biliass https://www.bilibili.com/video/BV1Sm4y1N78J
 ```
 
 You can also set the `biliass_options` option to pass additional options to biliass.
 For example, if you want to make the opacity of danmaku to 0.1, you can do this:
 
 ```shell
-mpv --script-opts=biliass_options=-a\ 0.1 https://www.bilibili.com/video/BV1Sm4y1N78J
+mpv --script-opts=bdanmaku-biliass_options=-a\ 0.1 https://www.bilibili.com/video/BV1Sm4y1N78J
 ```
 
 Alternatively, you can create a script config file at `<mpv-config-dir>/script-opts/bdanmaku.conf`,
-where the options will be automatically loaded by mpv.
+where mpv loads the options without the `bdanmaku-` prefix.
 
 ```conf
 # script-opts/bdanmaku.conf
@@ -45,7 +48,7 @@ biliass_executable=/path/to/biliass
 
 ## Notice for Windows users
 
-You have to specify the `tmpdir` option on Windows (e.g. `--script-opts=tmpdir=C:\tmp`).
+You have to specify the `tmpdir` option on Windows (e.g. `--script-opts=bdanmaku-tmpdir=C:\tmp`).
 Otherwise, downloading danmaku will fail.
 
 Because of a [bug](https://github.com/yutto-dev/biliass/issues/28) of biliass on Windows,

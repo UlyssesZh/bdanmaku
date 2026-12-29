@@ -12,11 +12,20 @@ local options = {
 }
 require("mp.options").read_options(options, "bdanmaku")
 
-local CURL = mp.get_opt('curl_executable') or options.curl_executable
-local BILIASS = mp.get_opt('biliass_executable') or options.biliass_executable
-local TMPDIR = mp.get_opt('tmpdir') or options.tmpdir
+for name in pairs(options) do
+	local legacy = mp.get_opt(name)
+	if legacy then
+		mp.msg.warn("Unprefixed script options are deprecated and will be removed. "..
+			"Use 'bdanmaku-"..name.."' instead of '"..name.."'.")
+		options[name] = legacy
+	end
+end
+
+local CURL = options.curl_executable
+local BILIASS = options.biliass_executable
+local TMPDIR = options.tmpdir
 local BILIASS_OPTS = {}
-for token in (mp.get_opt('biliass_options') or options.biliass_options):gmatch('[^%s]+') do
+for token in options.biliass_options:gmatch('[^%s]+') do
 	BILIASS_OPTS[#BILIASS_OPTS + 1] = token
 end
 local utils = require 'mp.utils'
