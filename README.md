@@ -34,6 +34,15 @@ For example, if you want to make the opacity of danmaku to 0.1, you can do this:
 mpv --script-opts=biliass_options=-a\ 0.1 https://www.bilibili.com/video/BV1Sm4y1N78J
 ```
 
+Alternatively, you can create a script config file at `<mpv-config-dir>/script-opts/bdanmaku.conf`,
+where the options will be automatically loaded by mpv.
+
+```conf
+# script-opts/bdanmaku.conf
+biliass_options=--fontsize 72 --alpha 0.8
+biliass_executable=/path/to/biliass
+```
+
 ## Notice for Windows users
 
 You have to specify the `tmpdir` option on Windows (e.g. `--script-opts=tmpdir=C:\tmp`).
