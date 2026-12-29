@@ -3,11 +3,20 @@
 -- Homepage: https://github.com/UlyssesZh/bdanmaku
 
 table.unpack = table.unpack or unpack -- 5.1 compatibility
-local CURL = mp.get_opt('curl_executable') or 'curl'
-local BILIASS = mp.get_opt('biliass_executable') or 'biliass'
-local TMPDIR = mp.get_opt('tmpdir') or '/tmp/danmaku'
+
+local options = {
+	curl_executable = 'curl',
+	biliass_executable = 'biliass',
+	tmpdir = '/tmp/danmaku',
+	biliass_options = '--fontsize 48 --alpha 0.5 --duration-marquee 10',
+}
+require("mp.options").read_options(options, "bdanmaku")
+
+local CURL = mp.get_opt('curl_executable') or options.curl_executable
+local BILIASS = mp.get_opt('biliass_executable') or options.biliass_executable
+local TMPDIR = mp.get_opt('tmpdir') or options.tmpdir
 local BILIASS_OPTS = {}
-for token in (mp.get_opt('biliass_options') or '--fontsize 48 --alpha 0.5 --duration-marquee 10'):gmatch('[^%s]+') do
+for token in (mp.get_opt('biliass_options') or options.biliass_options):gmatch('[^%s]+') do
 	BILIASS_OPTS[#BILIASS_OPTS + 1] = token
 end
 local utils = require 'mp.utils'
